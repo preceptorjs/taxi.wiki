@@ -7,60 +7,61 @@ You can install Taxi with the following command:
 npm install taxi
 ```
 
-This will install Taxi into the sub-folder ```node_modules``` in your current working directory. However, it will not remember later on that you installed it. Use this command only for trying it out. If you want to save it to your project that has a ```package.son```, then execute the following command to update the ```package.json``` to make it -remember- this module.
+This will install Taxi into the sub-folder ```node_modules``` in your current working directory. However, it will not remember what you had installed. This command should only be used for trying this out. 
 
-To add the module to your ```package.json``` dev-dependencies:
+If you want to save this information in your project, then execute the following command to update the ```package.json``` to make it -remember- this module.
+
 ```shell
 npm install --save-dev taxi
 ```
-This will add Taxi to the development dependencies and will not be installed when the code is released to production - it is only there in developer mode.
+This will add Taxi to the development dependencies and will not be installed when the code is released to production - it is only there on developer machines.
 
 ##Overview
 
-Taxi generally has two interfaces:
-* Object-oriented programming interface - Every item will be treaded as its own object.
-* Chaining interface - Every action has its own function that can be executed.
+Generally, Taxi has two interfaces:
+* Object-oriented interface - Every item will be treaded as its own object.
+* Chaining interface - Every action has its own function.
 
-In this documentation, we will focus on the Chaining interface as this one is the most useful for quick and easy implementations. The object-oriented interface is more for bigger projects that will have a greater amount of maintaining.
+In this documentation, we will focus on the Chaining interface as this one is the most useful for quick and easy implementations. The object-oriented interface is for bigger projects that will have a greater amount of maintenance. The benefits of maintainability, however, comes at a cost with a little higher code complexity.
 
 The chaining interface functions are grouped into three categories:
-* Element - Functions that retrieves information or act on single DOM elements
-* Active-Window - Functions that retrieves information or act on the window itself
-* Others - Functions that interact with the driver or the browser, but not with the active window or any DOM element.
+* Element - Functions that retrieves information or act on DOM elements.
+* Active-Window - Functions that retrieves information or act on the browser window itself.
+* Others - Functions that interact with the driver or the browser, but not with the browser window or DOM elements.
 
 ##Synchronous & Asynchronous
-In addition to having two interfaces, Taxi does also support two different types of instruction processing:
-* Synchronous - Requests to the browser are blocking, and the "code" is waiting for a response. This will make your test code a lot easier to read, write, and maintain.
-* Asynchronous - The traditional in JavaScript to execute requests. Requests are sent to the browser, and will return at any later point. Taxi uses Promises to handle the asynchronicity to avoid callback-hell.
+In addition of having two interfaces, Taxi does also support two different modes of processing:
+* Synchronous - Requests to the browser are blocking; the "code" will wait for a response. This will make your test code a lot easier to read, write, and maintain, but it is unconventional with JavaScript. Some like it - some hate it.
+* Asynchronous - The traditional way of executing code in JavaScript. Requests are sent to the browser, and will return at any point later. Taxi uses Promises to handle the asynchronicity to avoid the [callback-hell](http://callbackhell.com).
 
-In the rest of the documentation, we will concentrate on the synchronous mode since it is easier to read and understand. However, the code can easily be converted into the asynchronous mode as long as you have a good understanding of Promises.
+In the rest of this documentation, we will concentrate on the synchronous mode since it is easier to write and understand. However, the code can be converted into the asynchronous request mode - you only need a solid understanding of [Promises](https://www.promisejs.org).
 
-##Getting a Selenium server
+##Getting a Selenium Server
 
 To get started, we need to connect to a Selenium server. This could be locally or somewhere in the cloud using services such as SauceLabs or BrowserStack.
 
-In the following sections, I will explain the setup of each of these services.
+In the following sections, I will explain the setup of each of the stand-alone server and how to set-up SauceLabs.
 
-###Selenium stand-alone server
-This is a server that can be run on you local machine and will then be accessible on port 4444. 
-To run this server, you need to have the Java SDK installed. Go to the Sun homepage for Java and install it.
+###Selenium Stand-Alone Server
+This is a server that can be run on you local machine and is then accessible on local port 4444. 
+To run this server, you need to have the Java SDK installed. Go to the [Oracle homepage for Java](https://java.com/en/download/), download it and install it. 
 
-Now, we can get the Selenium server.
+Now, we can get the Selenium server:
 
-Go to the [Selenium website](http://www.seleniumhq.org/download/) and download the "Selenium server". Click on the link provided. There should be a link at "Download version x.x.x" where the "x"s are replaced with the most recent version. Download the jar file and execute it as follows:
+Go to the [Selenium website](http://www.seleniumhq.org/download/) and download the "Selenium server". Click on the link provided. On that page, there should be a link labeled "Download version x.x.x" where the "x"s are replaced with the most recent version of Selenium. Download the ```jar``` file and execute it as follows in the command line:
 
-```
+```shell
 java -jar selenium-server-standalone-x.x.x.jar
 ```
 Again, the "x" should be replaced with the correct version.
 
-Now, the Selenium should be available at port 4444. Try opening "[http://localhost:4444/wd/hub](http://localhost:4444/wd/hub)" in your browser, and you should see the Selenium server interface listing all active session. 
+Now, the Selenium should be available at port 4444. Try opening "[http://localhost:4444/wd/hub](http://localhost:4444/wd/hub)" in your browser, and you should see the Selenium server interface, listing all active session (there should be non since we haven't started one yet). 
 
 Congratulations! Selenium is up and running.
 
-Now: The only thing left here is to install some browsers that Selenium can start. Selenium expects the browsers to be at a specific location on your hard-drive. If you installed the browser into a custom directory, then you need to supply this information to Selenium.
+Now: The only thing left here is to install some browsers that Selenium can control. Selenium expects the browsers to be at a specific location on your hard-drive. If you installed the browser into a custom directory, then you need to supply this information to Selenium. The easiest way may be to re-install it to the standard folder.
 
-Connect to the Selenium server by supplying the URL and the browser you want to use:
+Connect to the Selenium server by supplying its URL. Also, select the browser you want to use.
 ```javascript
 // Just import Taxi
 var taxi = require('taxi'); 
@@ -68,25 +69,25 @@ var taxi = require('taxi');
 // Url of the local Selenium server
 var url = 'http://localhost:4444/wd/hub'
 
-// Select a locally installed Firefox browser (install it if you don't have it yet)
+// Select a locally installed Firefox browser (install it if you don't have it yet or change it to "chrome" or something)
 var capabilities = { browserName:'firefox' };
 
 // Run in Synchronous mode
 var configuration = { mode: taxi.Driver.MODE_SYNC };
 
-// Connect to the SauceLabs service to get a Selenium session with a browser
+// Connect to the Selenium server to get a Selenium session with a browser
 var driver = taxi(url, capabilities, configuration);
 ```
 
-With the ```browserName``` as ```firefox```, Selenium will try to find the binary of the browser, starting it up in the WebDriver mode that makes it possible to remote-control the browser, and starts a session with it.
+With the ```browserName``` as ```firefox```, Selenium will try to find the binary of the browser, starting it up in WebDriver mode that makes it possible to remote-control the browser, and Selenium will start a session with the browser.
 
-Now, you can use the ```driver``` to control the browser.
+Now, you can use the ```driver``` object to remote-control the browser.
 
 ###SauceLabs
 
-The probably easiest and most painless way of getting Selenium running is to use the services of SauceLabs. SauceLabs is a cloud service that supplies you with hundreds of different browsers on different operating systems. There is a free account which limit your usage, but it should be enough for testing purposes. You can still upgrade later to a paid account when you like the service.
+The probably easiest and most painless way of getting Selenium running is to use the services of SauceLabs. SauceLabs is a cloud service that supplies you with hundreds of different browsers on different operating systems. There is a free account which limits your usage, but it should be enough for testing purposes. You can still upgrade to a paid account later on when you like the service.
 
-To get started, go to the [SauceLabs website](https://saucelabs.com) and sign-up for an account. When you are logged in, you will see on the left side in the navigation bar (at the bottom) a text-box with an access-key. Copy this key and add it to the following url within the code:
+To get started, go to the [SauceLabs website](https://saucelabs.com) and sign-up for an account. When you are logged in, you will see on the left side in the navigation bar (at the bottom) a text-box with an access-key. Copy this key and add it to the following url within the code. Fill-in also your username you selected during sign-up.
 
 ```javascript
 // Just import Taxi
@@ -105,17 +106,19 @@ var configuration = { mode: taxi.Driver.MODE_SYNC };
 var driver = taxi(url, capabilities, configuration);
 ```
 
-That's it! Now, you can use the ```driver``` to control the browser.
+The [Platform Configurator](https://docs.saucelabs.com/reference/platforms-configurator/#/) is a great way of finding the right strings for the browser and platform selection. Simply select the browser and platform you want and copy the strings from the Node-tab in the bottom of the page. Simple!
+
+And that's it! Now, you can use the ```driver``` object to remote-control the browser through the SauceLabs service. Should you need access to a website behind a firewall, then there is also a [solution](https://docs.saucelabs.com/reference/sauce-connect/) for that.
 
 ##Hello Browser
 
-In the following code snippets, the setup for the driver is expected to be completed and available as described above. Choose whichever option you prefer.
+Let's say hello to the driver!
 
 ### Example - What's your name?
-Anyways, let's start with a simple example. Let's go to Yahoo and print out the title of the page:
+Anyways, let's start with a simple example. Let's go to Yahoo and print the title of the page:
 
 ```javascript
-// the driver should be already available
+// the driver should already be available
 
 driver.chain().navigateTo('http://www.yahoo.com).title(function (title) { console.log(title); }).end();
 ```
@@ -123,7 +126,7 @@ driver.chain().navigateTo('http://www.yahoo.com).title(function (title) { consol
 Yes, it is a quite long line. So, let's break them into one line for each interaction:
 
 ```javascript
-// the driver should be already available
+// the driver should already be available
 
 driver.chain()
       .navigateTo('http://www.yahoo.com)
@@ -149,7 +152,7 @@ Let's move on to a more complex example.
 Let's say we want to know a little bit more about, let's say, Lions. So, let's go to Yahoo and search for "Lion":
 
 ```javascript
-// the driver should be already available
+// the driver should already be available
 
 driver.chain()
       .navigateTo('http://www.yahoo.com)
@@ -169,7 +172,7 @@ Some of the calls are familiar from the previous example, but there are new ones
 Ok. Now, we reached the result page but we don't have and information yet. Let's do that now by printing out all of the result titles:
 
 ```javascript
-// the driver should be already available
+// the driver should already be available
 
 driver.chain()
       .navigateTo('http://www.yahoo.com)
@@ -194,7 +197,7 @@ Actually, you can always supply a callback function as last parameter. Whenever 
 Ok. So, the title of the results might not be as helpful. What about printing out also the short description? Let's do that:
 
 ```javascript
-// the driver should be already available
+// the driver should already be available
 
 driver.chain()
       .navigateTo('http://www.yahoo.com)
