@@ -138,7 +138,7 @@ driver.chain()
 That looks much better. Ok, let's see what we have here:
 
 * ```driver.chain()``` - This line requests asks the driver to retrieve the chain object which defines the chain interface. Every further interaction is done on it.
-* ```navigateTo('http://www.yahoo.com') - Navigates the browser to the Yahoo website. ```navigateTo``` is defined on the chain.
+* ```navigateTo('http://www.yahoo.com')``` - Navigates the browser to the Yahoo website. ```navigateTo``` is defined on the chain.
 * ```title(function (title) {``` - The title-call will ask the browser what the title of the currently displayed page is. As soon as the browser returns this value, Taxi will execute the anonymous function, supplying the title as its first parameter. Also this function is defined on the chain object; every execution on this object will return the chain object again which makes it possible to chain these calls together. Results will always be delivered to callback functions.
 * ```console.log(title);``` - This line is unrelated to Taxi, but it will print out the value in the title variable which is the title of the browser.
 * ```end();``` - The browser needs to be closed when everything is said and done. This is done by calling the ```end()``` function.
