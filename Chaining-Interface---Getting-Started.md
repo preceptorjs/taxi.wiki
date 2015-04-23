@@ -118,7 +118,7 @@ Let's start with a simple example: go to Yahoo and print the title of the page:
 ```javascript
 // the driver should already be available
 
-driver.chain().navigateTo('http://www.yahoo.com).title(function (title) { console.log(title); }).end();
+driver.chain().navigateTo('http://www.yahoo.com').title(function (title) { console.log(title); }).end();
 ```
 
 Yes, this is a quite long and unreadable line. So, let's break the code down into one line for each interaction with the browser:
@@ -127,7 +127,7 @@ Yes, this is a quite long and unreadable line. So, let's break the code down int
 // the driver should already be available
 
 driver.chain()
-      .navigateTo('http://www.yahoo.com)
+      .navigateTo('http://www.yahoo.com')
       .title(function (title) { 
                console.log(title); 
              }
@@ -153,7 +153,7 @@ Let's say we want to know a little bit more about, say, Lions. So, let's go to Y
 // the driver should already be available
 
 driver.chain()
-      .navigateTo('http://www.yahoo.com)
+      .navigateTo('http://www.yahoo.com')
       .elementType('.searchwrapper .input-wrapper input', 'lion')
       .elementClick('button.searchsubmit')
       .pause(5000)
@@ -173,7 +173,7 @@ Ok. Now, we reached the result page but we don't have any information about the 
 // the driver should already be available
 
 driver.chain()
-      .navigateTo('http://www.yahoo.com)
+      .navigateTo('http://www.yahoo.com')
       .elementType('.searchwrapper .input-wrapper input', 'lion')
       .elementClick('button.searchsubmit')
       // All the same as before
@@ -200,7 +200,7 @@ Let's do that:
 // the driver should already be available
 
 driver.chain()
-      .navigateTo('http://www.yahoo.com)
+      .navigateTo('http://www.yahoo.com')
       .elementType('.searchwrapper .input-wrapper input', 'lion')
       .elementClick('button.searchsubmit')
       // All the same as before
