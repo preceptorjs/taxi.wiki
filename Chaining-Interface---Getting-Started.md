@@ -154,16 +154,16 @@ Let's say we want to know a little bit more about, say, Lions. So, let's go to Y
 
 driver.chain()
       .navigateTo('http://www.yahoo.com')
-      .elementType('.searchwrapper .input-wrapper input', 'lion')
+      .elementSendKeys('.searchwrapper .input-wrapper input', 'lion')
       .elementClick('button.searchsubmit')
-      .pause(5000)
+      .sleep(5000)
       .end();
 ```
 
 Some of the calls are familiar from the previous example, but there are new ones. Let's have a look at the new one's in turn:
-* ```elementType('<css selector>', '<search-term>')``` - ```elementType``` will ask the browser to find a specific DOM element and type the supplied text (here a search-term). In this example, we selected the search-box on the Yahoo page to search something, entering "lion". With the chaining interface, Taxi only supports CSS selectors for selecting a specific DOM element. This is the selector-type that is less error prone and easy to learn, especially if you are already familiar with CSS styling in HTML.
+* ```elementSendKeys('<css selector>', '<search-term>')``` - ```elementSendKeys ``` will ask the browser to find a specific DOM element and types the supplied text as if it was entered by a user on a keyboard(here a search-term). In this example, we selected the search-box on the Yahoo page to search something, entering "lion". With the chaining interface, Taxi only supports CSS selectors for selecting a specific DOM element. This is the selector-type that is less error prone and easy to learn, especially if you are already familiar with CSS styling in HTML.
 * ```elementClick('<css selector>)``` - As you can see, there is a pattern to it. When you want to interact with a DOM element, you will use functions that start with ```element```, supplying as first parameter the CSS selector, identifying a DOM element. The rest of the function name identifies the action that will be applied on the found element. In this case, we search the "submit" button and click on it.
-* ```pause(<ms>)``` - Pause? Why do we want to pause? If we wouldn't do it here, the browser would close without us seeing the result. Selenium is too fast. Oh, and the first parameter of this function is the time to wait in milliseconds; we will wait here 5 seconds.
+* ```sleep(<ms>)``` - Sleep? Why do we want to sleep? If we wouldn't do it here, the browser would close without us seeing the result. Selenium is too fast. Oh, and the first parameter of this function is the time to wait in milliseconds; we will wait here 5 seconds.
 
 ### Example - What did you find?
 
@@ -174,7 +174,7 @@ Ok. Now, we reached the result page but we don't have any information about the 
 
 driver.chain()
       .navigateTo('http://www.yahoo.com')
-      .elementType('.searchwrapper .input-wrapper input', 'lion')
+      .elementSendKeys('.searchwrapper .input-wrapper input', 'lion')
       .elementClick('button.searchsubmit')
       // All the same as before
 
@@ -201,7 +201,7 @@ Let's do that:
 
 driver.chain()
       .navigateTo('http://www.yahoo.com')
-      .elementType('.searchwrapper .input-wrapper input', 'lion')
+      .elementSendKeys('.searchwrapper .input-wrapper input', 'lion')
       .elementClick('button.searchsubmit')
       // All the same as before
 
